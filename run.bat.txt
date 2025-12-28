@@ -1,0 +1,34 @@
+@echo off
+chcp 65001 > nul
+title FocusYearBot - система NO-BRAINROT
+color 0A
+
+echo =================================================================
+echo                FOCUS YEAR BOT - система NO-BRAINROT
+echo =================================================================
+echo.
+
+echo 1. Активация виртуального окружения...
+call venv\Scripts\activate.bat
+
+echo.
+echo 2. Проверка .env файла...
+if not exist .env (
+    echo ❌ .env файл не найден!
+    echo Создайте .env файл с содержимым:
+    echo BOT_TOKEN=ваш_токен
+    echo DATABASE_URL=sqlite:///bot.db
+    pause
+    exit
+)
+
+echo.
+echo 3. Установка зависимостей...
+pip install -r requirements.txt --quiet
+
+echo.
+echo 4. Запуск бота...
+echo.
+python -m bot.main
+
+pause

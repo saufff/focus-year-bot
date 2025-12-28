@@ -1,0 +1,4 @@
+pyTelegramBotAPI==4.23.0
+SQLAlchemy==2.0.25
+python-dotenv==1.0.0
+pytz==2024.1
